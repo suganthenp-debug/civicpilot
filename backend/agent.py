@@ -37,13 +37,13 @@ def reword(text):
     prompt="Rewrite in plain friendly English. Add no facts, never claim anything was submitted: "+text
     def post(url,body,head):
         req=urllib.request.Request(url,json.dumps(body).encode(),{"Content-Type":"application/json",**head})
-        return json.load(urllib.request.urlopen(req,timeout=8))
+        return json.load(urllib.request.urlopen(req,timeout=30))
     try:
         if k:=env_key("OPENAI_API_KEY"):
             return post("https://api.openai.com/v1/chat/completions",{"model":"gpt-4o-mini","messages":[{"role":"user","content":prompt}]},{"Authorization":"Bearer "+k})["choices"][0]["message"]["content"],"openai"
         if k:=env_key("GEMINI_API_KEY"):
             return post("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",{"contents":[{"parts":[{"text":prompt}]}]},{"x-goog-api-key":k})["candidates"][0]["content"]["parts"][0]["text"],"gemini"
-    except Exception: pass
+        except Exception as e: print("REWORD ERROR:",e,flush=True)
     return text,"demo"
 
 class St(TypedDict):
