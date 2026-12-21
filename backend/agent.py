@@ -42,7 +42,7 @@ def reword(text):
         if k:=env_key("OPENAI_API_KEY"):
             return post("https://api.openai.com/v1/chat/completions",{"model":"gpt-4o-mini","messages":[{"role":"user","content":prompt}]},{"Authorization":"Bearer "+k})["choices"][0]["message"]["content"],"openai"
         if k:=env_key("GEMINI_API_KEY"):
-            return post("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",{"contents":[{"parts":[{"text":prompt}]}]},{"x-goog-api-key":k})["candidates"][0]["content"]["parts"][0]["text"],"gemini"
+            return post("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",{"contents":[{"parts":[{"text":prompt}]}]},{"x-goog-api-key":k})["candidates"][0]["content"]["parts"][0]["text"],"gemini"
     except Exception: pass
     return text,"demo"
 
