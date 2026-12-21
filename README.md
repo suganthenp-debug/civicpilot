@@ -104,7 +104,7 @@ Open http://localhost:5173
 
 ## Author
 
-**Suganthen P**: solo project, designed, built and deployed end to end.
+**Suganthen P**
 
 - GitHub: https://github.com/suganthenp-debug
 - LinkedIn: https://www.linkedin.com/in/suganthen-p-031728437
